@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "core-engine-and-workbench",
+  "current_feature": "external-storage-connectors",
   "features": [
     {
       "id": "core-engine-and-workbench",
@@ -8,7 +8,7 @@
       "status": "done",
       "acceptance": [
         "Detects and repairs orphan messages in conversation tree structures (#15189)",
-        "Extracts and isolates <think> reasoning tags, preventing imitation loops in multi-turn prompts (#23339)",
+        "Extracts and isolates  reasoning tags, preventing imitation loops in multi-turn prompts (#23339)",
         "Provides user-scoped MCP/tool custom headers (#19313)",
         "Supports multi-strategy document chunking (#12619) and notes (#13464)",
         "Includes reproducible AI/ML benchmark evaluation suite"
@@ -51,12 +51,17 @@
     {
       "id": "external-storage-connectors",
       "title": "External Cloud Storage Connectors (#5872)",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Ingest documents directly from Google Drive, NextCloud, Dropbox, and OneDrive data sources"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "backend/app/services/storage/__init__.py",
+        "backend/app/services/storage/dropbox.py"
+      ],
+      "tests": [
+        "backend/tests/test_storage_connectors.py"
+      ]
     }
   ]
 }
