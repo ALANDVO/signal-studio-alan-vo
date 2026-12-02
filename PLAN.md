@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-core-engine-and-workbench
+external-storage-connectors
 
 ## Roadmap
 
@@ -14,7 +14,7 @@ Status: done
 
 Acceptance:
 - Detects and repairs orphan messages in conversation tree structures (#15189)
-- Extracts and isolates <think> reasoning tags, preventing imitation loops in multi-turn prompts (#23339)
+- Extracts and isolates  reasoning tags, preventing imitation loops in multi-turn prompts (#23339)
 - Provides user-scoped MCP/tool custom headers (#19313)
 - Supports multi-strategy document chunking (#12619) and notes (#13464)
 - Includes reproducible AI/ML benchmark evaluation suite
@@ -36,10 +36,14 @@ Tests: `backend/tests/test_multimodal_processor.py`
 
 ### external-storage-connectors — External Cloud Storage Connectors (#5872)
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Ingest documents directly from Google Drive, NextCloud, Dropbox, and OneDrive data sources
+
+Implementation: `backend/app/services/storage/__init__.py`, `backend/app/services/storage/dropbox.py`
+
+Tests: `backend/tests/test_storage_connectors.py`
 
 ---
 
