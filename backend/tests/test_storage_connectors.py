@@ -1,7 +1,7 @@
 """Minimal test for storage connector infrastructure.
 
-This test verifies the base class and Dropbox connector can be imported
-and instantiated without crashing (token may be missing, which is expected
+This test verifies the base class and connectors can be imported
+and instantiated without crashing (tokens may be missing, which is expected
 in a test environment).
 """
 import os
@@ -9,6 +9,7 @@ import pytest
 
 from backend.app.services.storage import StorageConnector
 from backend.app.services.storage.dropbox import DropboxConnector
+from backend.app.services.storage.onedrive import OneDriveConnector
 
 
 @pytest.fixture
@@ -20,6 +21,15 @@ def dropbox_connector():
     return DropboxConnector(access_token=token)
 
 
+@pytest.fixture
+def onedrive_connector():
+    """Create a OneDriveConnector; skip if no token available."""
+    token = os.environ.get("ONE_DRIVE_ACCESS_TOKEN")
+    if not token:
+        pytest.skip("ONE_DRIVE_ACCESS_TOKEN not set")
+    return OneDriveConnector(access_token=token)
+
+
 def test_base_connector_is_abstract():
     """Ensure StorageConnector cannot be instantiated directly."""
     with pytest.raises(TypeError):
@@ -29,6 +39,20 @@ def test_base_connector_is_abstract():
 def test_dropbox_imports_and_has_required_methods(dropbox_connector):
     """Verify DropboxConnector has all abstract methods implemented."""
     connector = dropbox_connector
+    # Check that the instance is a StorageConnector subclass
+    assert isinstance(connector, StorageConnector)
+
+    # Verify abstract methods are actually callable (not raising NotImplementedError
+    # on simple attribute access)
+    assert hasattr(connector, "list_files")
+    assert hasattr(connector, "download_file")
+    assert hasattr(connector, "upload_file")
+    assert hasattr(connector, "delete_file")
+
+
+def test_onedrive_imports_and_has_required_methods(onedrive_connector):
+    """Verify OneDriveConnector has all abstract methods implemented."""
+    connector = onedrive_connector
     # Check that the instance is a StorageConnector subclass
     assert isinstance(connector, StorageConnector)
 
