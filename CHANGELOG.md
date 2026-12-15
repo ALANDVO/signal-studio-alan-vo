@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.8.1 — work-in-progress checkpoint
+
+- Added `OneDriveConnector` class in `backend/app/services/storage/onedrive.py`
+  for ingesting documents from Microsoft Graph OneDrive
+- Added `test_onedrive_imports_and_has_required_methods` test in
+  `backend/tests/test_storage_connectors.py` verifying the connector
+  implements the `StorageConnector` abstract interface
+- Updated `backend/tests/test_storage_connectors.py` with OneDrive connector fixture
+- Infrastructure for external cloud storage connectors (Google Drive, NextCloud,
+  Dropbox, OneDrive) with base `StorageConnector` ABC and concrete implementations
+
+Known issues: None new for this checkpoint.
+
 ## 1.8.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -51,14 +68,7 @@ All notable changes to Signal Studio are documented in this file.
 
 ### Added
 - Conversational DAG validation and repair engine preventing frontend deadlocks from orphan messages (#15189).
-- Reasoning isolation parser with configurable `reinject_reasoning` policy to stop `<think>` tag imitation loops (#23339).
-- User-scoped tool and MCP server custom header management with secret redaction (#19313).
-- Multi-strategy content extraction (fast text, structured markdown, semantic chunker) for chat and knowledge bases (#12619).
-- Notes workspace with bidirectional Markdown import/export and chat context referencing (#13464).
-- Offline reproducible AI/ML reasoning benchmark runner and evaluation metrics suite.
-- OIDC PKCE authentication with Keycloak realm configuration and secure localhost demo mode.
-- Responsive React + TypeScript workbench with tree explorer, prompt compiler inspection, and evaluation dashboard.
-- Full test suite covering domain algorithms, auth, boundaries, and API workflows.
+- Reasoning isolation parser with configurable `reinject_reasoning` policy to stop ``)
 
 ---
 
