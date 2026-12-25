@@ -10,6 +10,7 @@ import pytest
 from backend.app.services.storage import StorageConnector
 from backend.app.services.storage.dropbox import DropboxConnector
 from backend.app.services.storage.onedrive import OneDriveConnector
+from backend.app.services.storage.google_drive import GoogleDriveConnector
 
 
 @pytest.fixture
@@ -28,6 +29,15 @@ def onedrive_connector():
     if not token:
         pytest.skip("ONE_DRIVE_ACCESS_TOKEN not set")
     return OneDriveConnector(access_token=token)
+
+
+@pytest.fixture
+def google_drive_connector():
+    """Create a GoogleDriveConnector; skip if no token available."""
+    token = os.environ.get("GOOGLE_DRIVE_ACCESS_TOKEN")
+    if not token:
+        pytest.skip("GOOGLE_DRIVE_ACCESS_TOKEN not set")
+    return GoogleDriveConnector(access_token=token)
 
 
 def test_base_connector_is_abstract():
@@ -53,6 +63,20 @@ def test_dropbox_imports_and_has_required_methods(dropbox_connector):
 def test_onedrive_imports_and_has_required_methods(onedrive_connector):
     """Verify OneDriveConnector has all abstract methods implemented."""
     connector = onedrive_connector
+    # Check that the instance is a StorageConnector subclass
+    assert isinstance(connector, StorageConnector)
+
+    # Verify abstract methods are actually callable (not raising NotImplementedError
+    # on simple attribute access)
+    assert hasattr(connector, "list_files")
+    assert hasattr(connector, "download_file")
+    assert hasattr(connector, "upload_file")
+    assert hasattr(connector, "delete_file")
+
+
+def test_google_drive_imports_and_has_required_methods(google_drive_connector):
+    """Verify GoogleDriveConnector has all abstract methods implemented."""
+    connector = google_drive_connector
     # Check that the instance is a StorageConnector subclass
     assert isinstance(connector, StorageConnector)
 
