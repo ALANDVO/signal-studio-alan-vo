@@ -35,3 +35,9 @@ class StorageConnector(ABC):
         file_path: str,
     ) -> bool:
         """Delete a file."""
+
+
+#: Exported connectors
+from . import dropbox         # noqa: F401
+from . import onedrive       # noqa: F401
+from . import google_drive   # noqa: F401
