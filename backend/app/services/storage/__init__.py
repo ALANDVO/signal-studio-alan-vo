@@ -41,3 +41,4 @@ class StorageConnector(ABC):
 from . import dropbox         # noqa: F401
 from . import onedrive       # noqa: F401
 from . import google_drive   # noqa: F401
+from . import nextcloud      # noqa: F401

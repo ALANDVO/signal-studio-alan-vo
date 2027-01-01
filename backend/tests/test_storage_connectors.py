@@ -11,6 +11,7 @@ from backend.app.services.storage import StorageConnector
 from backend.app.services.storage.dropbox import DropboxConnector
 from backend.app.services.storage.onedrive import OneDriveConnector
 from backend.app.services.storage.google_drive import GoogleDriveConnector
+from backend.app.services.storage.nextcloud import NextCloudConnector
 
 
 @pytest.fixture
@@ -38,6 +39,16 @@ def google_drive_connector():
     if not token:
         pytest.skip("GOOGLE_DRIVE_ACCESS_TOKEN not set")
     return GoogleDriveConnector(access_token=token)
+
+
+@pytest.fixture
+def nextcloud_connector():
+    """Create a NextCloudConnector; skip if no token available."""
+    token = os.environ.get("NEXTCLCoud_ACCESS_TOKEN")
+    server_url = os.environ.get("NEXTCLCoud_URL")
+    if not token or not server_url:
+        pytest.skip("NEXTCLCoud_ACCESS_TOKEN or NEXTCLCoud_URL not set")
+    return NextCloudConnector(access_token=token, server_url=server_url)
 
 
 def test_base_connector_is_abstract():
@@ -77,6 +88,20 @@ def test_onedrive_imports_and_has_required_methods(onedrive_connector):
 def test_google_drive_imports_and_has_required_methods(google_drive_connector):
     """Verify GoogleDriveConnector has all abstract methods implemented."""
     connector = google_drive_connector
+    # Check that the instance is a StorageConnector subclass
+    assert isinstance(connector, StorageConnector)
+
+    # Verify abstract methods are actually callable (not raising NotImplementedError
+    # on simple attribute access)
+    assert hasattr(connector, "list_files")
+    assert hasattr(connector, "download_file")
+    assert hasattr(connector, "upload_file")
+    assert hasattr(connector, "delete_file")
+
+
+def test_nextcloud_imports_and_has_required_methods(nextcloud_connector):
+    """Verify NextCloudConnector has all abstract methods implemented."""
+    connector = nextcloud_connector
     # Check that the instance is a StorageConnector subclass
     assert isinstance(connector, StorageConnector)
 

@@ -51,7 +51,7 @@
     {
       "id": "external-storage-connectors",
       "title": "External Cloud Storage Connectors (#5872)",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Ingest documents directly from Google Drive, NextCloud, Dropbox, and OneDrive data sources"
       ],
