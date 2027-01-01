@@ -1,8 +1,18 @@
 # Changelog
 
+## 1.11.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.10.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.10.1 — work-in-progress checkpoint
+
+- Added `NextCloudConnector` class in `backend/app/services/storage/nextcloud.py` for ingesting documents from NextCloud / ownCloud storage
+- Added `test_nextcloud_imports_and_has_required_methods` test in `backend/tests/test_storage_connectors.py` verifying the connector implements the `StorageConnector` abstract interface
+- Updated `backend/app/services/storage/__init__.py` to export NextCloud connector
 
 ## 1.9.0 — work-in-progress checkpoint
 

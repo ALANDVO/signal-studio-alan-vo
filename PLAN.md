@@ -36,7 +36,7 @@ Tests: `backend/tests/test_multimodal_processor.py`
 
 ### external-storage-connectors — External Cloud Storage Connectors (#5872)
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Ingest documents directly from Google Drive, NextCloud, Dropbox, and OneDrive data sources
